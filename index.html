@@ -4,6 +4,21 @@
     <meta charset="utf-8"/>
     <title>Xiao (Brandon) Han</title>
     <link id="site-favicon" rel="icon" href="assets/flow-mark-light.svg" type="image/svg+xml" sizes="any"/>
+    <script>
+      (function () {
+        let savedTheme = null;
+        try {
+          savedTheme = localStorage.getItem('theme');
+        } catch (error) {
+          savedTheme = null;
+        }
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme = savedTheme === 'dark' || savedTheme === 'light'
+          ? savedTheme
+          : (prefersDark ? 'dark' : 'light');
+        document.documentElement.dataset.theme = theme;
+      }());
+    </script>
     <link rel="stylesheet" href="tufte.css"/>
     <link rel="stylesheet" href="dark-mode.css"/>
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -37,7 +52,10 @@
     <div class="top-controls">
       <nav class="top-nav">
         <a href="index.html" class="current-page">Home</a>
-        <a href="misc.html">Miscellaneous</a>
+        <a href="#research" class="nav-secondary">Research</a>
+        <a href="#publications">Publications</a>
+        <a href="file/Brandon_CV.pdf">CV</a>
+        <a href="misc.html">Misc</a>
       </nav>
     </div>
 
@@ -48,13 +66,17 @@
     <article>
       <h1 id="brandon-han"><a href="#brandon-han">Xiao (Brandon) Han</a></h1>
       <p class="subtitle">Senior AI Research Scientist</p>
+      <nav class="hero-links" aria-label="Profile links">
+        <a href="file/Brandon_CV.pdf">CV</a>
+        <a href="https://scholar.google.com/citations?user=sRelAa4AAAAJ&amp;hl=en">Google Scholar</a>
+        <a href="https://www.linkedin.com/in/xiao-han-9652311a6">LinkedIn</a>
+        <a href="mailto:brandon.hxiao@gmail.com">Email</a>
+      </nav>
 
       <section>
         <h2 id="about"><a href="#about">About Me</a></h2>
         <p>I am a Senior AI Research Scientist at <a href="https://www.meta.com/gb/">Meta</a> in London. My research lies at the intersection of multimodal representation learning and media generation. I develop transferable vision-language representations and controllable image and video generation systems, connecting fundamental research with production-scale applications.</p>
-        <p>At Meta, I lead and contribute to the end-to-end development of <a href="https://www.facebook.com/business/news/cannes-lions-2025-introducing-the-next-era-of-generative-ai-for-advertisers-and-agencies-personalization-at-scale">in-house video-generation models</a> and creative-image generation for advertising.</p>
         <p>I received my Ph.D. in Vision, Speech and Signal Processing from the <a href="https://www.surrey.ac.uk/centre-vision-speech-signal-processing">University of Surrey</a> in 2024, supervised by <a href="https://www.surrey.ac.uk/people/tao-xiang">Prof. Tao Xiang</a> and <a href="https://www.surrey.ac.uk/people/yi-zhe-song">Prof. Yi-Zhe Song</a>. I completed my Bachelor's degree in Information Engineering at <a href="http://www.zju.edu.cn/english/">Zhejiang University</a> in 2020.</p>
-        <p>You can download my full CV <a href="file/Brandon_CV.pdf">here</a>.</p>
       </section>
 
       <section>
@@ -122,22 +144,22 @@
         <p>My research focuses on multimodal representation learning and controllable media generation. I am interested in transferable vision-language representations that connect images, video, text, and other visual modalities, with applications in cross-modal and compositional retrieval, multimodal adaptation, and fine-grained visual understanding. Building on this foundation, my current work explores reference-conditioned image and video generation and creative 2D/3D content synthesis.</p>
         <p>I also host and advise visiting Ph.D. research scientist interns at Meta AI, teach and mentor postgraduate researchers, and review for leading computer vision and machine learning venues.</p>
         <h3 id="publications"><a href="#publications">Selected Publications</a></h3>
-        <p class="publication"><a class="paper-title" href="https://openaccess.thecvf.com/content/CVPR2026/html/Huang_VecGlypher_Unified_Vector_Glyph_Generation_with_Language_Models_CVPR_2026_paper.html">VecGlypher: Unified Vector Glyph Generation with Language Models</a><br> <em class="paper-venue">IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) 2026 · Corresponding author</em></p>
+        <h4 class="publication-year">2027</h4>
+        <p class="publication"><a class="paper-title" href="https://arxiv.org/abs/2608.20818">Scaling Muon for Diffusion Transformers</a><br> <em class="paper-venue">Submitted to ICLR 2027</em> <span class="publication-badge">Submitted</span></p>
+
+        <h4 class="publication-year">2026</h4>
+        <p class="publication"><a class="paper-title" href="https://openaccess.thecvf.com/content/CVPR2026/html/Huang_VecGlypher_Unified_Vector_Glyph_Generation_with_Language_Models_CVPR_2026_paper.html">VecGlypher: Unified Vector Glyph Generation with Language Models</a><br> <em class="paper-venue">IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) 2026</em> <span class="publication-badge">Corresponding author</span></p>
         <p class="publication"><a class="paper-title" href="https://openaccess.thecvf.com/content/CVPR2026/html/Zhou_Scaling_Zero-Shot_Reference-to-Video_Generation_CVPR_2026_paper.html">Saber: Scaling Zero-Shot Reference-to-Video Generation</a><br> <em class="paper-venue">IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) 2026</em></p>
-        <p class="publication"><a class="paper-title" href="https://openaccess.thecvf.com/content/CVPR2026/html/Liu_TUNA_Taming_Unified_Visual_Representations_for_Native_Unified_Multimodal_Models_CVPR_2026_paper.html">TUNA: Taming Unified Visual Representations for Native Unified Multimodal Models</a><label for="sn-tuna" class="margin-toggle sidenote-number"></label>
-        <input type="checkbox" id="sn-tuna" class="margin-toggle"/>
-        <span class="sidenote">
-          Selected as a CVPR Highlight (top 3.5% of accepted papers).
-        </span><br> <em class="paper-venue">IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) 2026</em></p>
+        <p class="publication"><a class="paper-title" href="https://openaccess.thecvf.com/content/CVPR2026/html/Liu_TUNA_Taming_Unified_Visual_Representations_for_Native_Unified_Multimodal_Models_CVPR_2026_paper.html">TUNA: Taming Unified Visual Representations for Native Unified Multimodal Models</a><br> <em class="paper-venue">IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) 2026</em> <span class="publication-badge">Highlight, top 3.5%</span></p>
+
+        <h4 class="publication-year">2025</h4>
         <p class="publication"><a class="paper-title" href="https://openaccess.thecvf.com/content/CVPR2025/html/Zhou_Learning_Flow_Fields_in_Attention_for_Controllable_Person_Image_Generation_CVPR_2025_paper.html">Learning Flow Fields in Attention for Controllable Person Image Generation</a><br> <em class="paper-venue">IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) 2025</em></p>
         <p class="publication"><a class="paper-title" href="https://openreview.net/forum?id=fuOHI59rUW">MarDini: Masked Auto-regressive Diffusion for Video Generation at Scale</a><br> <em class="paper-venue">Transactions on Machine Learning Research (TMLR) 2025</em></p>
+
+        <h4 class="publication-year">Earlier Work</h4>
         <p class="publication"><a class="paper-title" href="https://proceedings.neurips.cc/paper_files/paper/2023/hash/0fb98d483fa580e0354bcdd3a003a3f3-Abstract-Conference.html">HeadSculpt: Crafting 3D Head Avatars with Text</a><br> <em class="paper-venue">Neural Information Processing Systems (NeurIPS) 2023</em></p>
         <p class="publication"><a class="paper-title" href="https://openaccess.thecvf.com/content/ICCV2023/html/Han_Controllable_Person_Image_Synthesis_with_Pose-Constrained_Latent_Diffusion_ICCV_2023_paper.html">PoCoLD: Controllable Person Image Synthesis with Pose-Constrained Latent Diffusion</a><br> <em class="paper-venue">IEEE/CVF International Conference on Computer Vision (ICCV) 2023</em></p>
-        <p class="publication"><a class="paper-title" href="https://openaccess.thecvf.com/content/CVPR2023/html/Han_FAME-ViL_Multi-Tasking_Vision-Language_Model_for_Heterogeneous_Fashion_Tasks_CVPR_2023_paper.html">FAME-ViL: Multi-Tasking Vision-Language Model for Heterogeneous Fashion Tasks</a><label for="sn-fame-vil" class="margin-toggle sidenote-number"></label>
-        <input type="checkbox" id="sn-fame-vil" class="margin-toggle"/>
-        <span class="sidenote">
-          Selected as a CVPR Highlight (top 2.5% of accepted papers).
-        </span><br> <em class="paper-venue">IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) 2023</em></p>
+        <p class="publication"><a class="paper-title" href="https://openaccess.thecvf.com/content/CVPR2023/html/Han_FAME-ViL_Multi-Tasking_Vision-Language_Model_for_Heterogeneous_Fashion_Tasks_CVPR_2023_paper.html">FAME-ViL: Multi-Tasking Vision-Language Model for Heterogeneous Fashion Tasks</a><br> <em class="paper-venue">IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) 2023</em> <span class="publication-badge">Highlight, top 2.5%</span></p>
         <p class="publication"><a class="paper-title" href="https://doi.org/10.1007/978-3-031-19833-5_37">FashionViL: Fashion-Focused Vision-and-Language Representation Learning</a><br> <em class="paper-venue">European Conference on Computer Vision (ECCV) 2022</em></p>
         <p class="publication"><a class="paper-title" href="https://openaccess.thecvf.com/content/CVPR2022W/CVFAD/html/Han_UIGR_Unified_Interactive_Garment_Retrieval_CVPRW_2022_paper.html">UIGR: Unified Interactive Garment Retrieval</a><br> <em class="paper-venue">IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshop (CVPRW) 2022</em></p>
         <p class="publication"><a class="paper-title" href="https://www.bmva-archive.org.uk/bmvc/2021/assets/papers/0044.pdf">Text-Based Person Search with Limited Data</a><br> <em class="paper-venue">British Machine Vision Conference (BMVC) 2021</em></p>
@@ -156,7 +178,7 @@
       </section>
 
       <section>
-        <p id="site-footnote" class="footnote">This website uses <a href="https://edwardtufte.github.io/tufte-css/">Tufte CSS</a>. Last updated: <span id="last-updated"></span></p>
+        <p id="site-footnote" class="footnote">This website uses <a href="https://edwardtufte.github.io/tufte-css/">Tufte CSS</a>. Last updated: <time datetime="2026-09-22">22 September 2026</time>.</p>
       </section>
     </article>
   </body>

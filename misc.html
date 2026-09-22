@@ -4,6 +4,21 @@
     <meta charset="utf-8"/>
     <title>Brandon Han - Miscellaneous</title>
     <link id="site-favicon" rel="icon" href="assets/flow-mark-light.svg" type="image/svg+xml" sizes="any"/>
+    <script>
+      (function () {
+        let savedTheme = null;
+        try {
+          savedTheme = localStorage.getItem('theme');
+        } catch (error) {
+          savedTheme = null;
+        }
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme = savedTheme === 'dark' || savedTheme === 'light'
+          ? savedTheme
+          : (prefersDark ? 'dark' : 'light');
+        document.documentElement.dataset.theme = theme;
+      }());
+    </script>
     <link rel="stylesheet" href="tufte.css"/>
     <link rel="stylesheet" href="dark-mode.css"/>
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -37,7 +52,10 @@
     <div class="top-controls">
       <nav class="top-nav">
         <a href="index.html">Home</a>
-        <a href="misc.html" class="current-page">Miscellaneous</a>
+        <a href="index.html#research" class="nav-secondary">Research</a>
+        <a href="index.html#publications">Publications</a>
+        <a href="file/Brandon_CV.pdf">CV</a>
+        <a href="misc.html" class="current-page">Misc</a>
       </nav>
     </div>
 
@@ -78,7 +96,7 @@
       </section> -->
 
       <section>
-        <p id="site-footnote" class="footnote">This website uses <a href="https://edwardtufte.github.io/tufte-css/">Tufte CSS</a>. Last updated: <span id="last-updated"></span></p>
+        <p id="site-footnote" class="footnote">This website uses <a href="https://edwardtufte.github.io/tufte-css/">Tufte CSS</a>. Last updated: <time datetime="2026-09-22">22 September 2026</time>.</p>
       </section>
     </article>
   </body>

@@ -1,25 +1,18 @@
-// Check for saved theme preference or use system preference
 document.addEventListener('DOMContentLoaded', function() {
-  const savedTheme = localStorage.getItem('theme');
-  if (savedTheme === 'dark') {
-    document.body.classList.add('dark-mode');
-  } else if (savedTheme === 'light') {
-    document.body.classList.remove('dark-mode');
-  } else {
-    // If no saved preference, use system preference
-    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-      document.body.classList.add('dark-mode');
-    }
-  }
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Add fade-in effect when page loads
-  document.body.classList.add('fade-in');
+  if (!reducedMotion) {
+    document.body.classList.add('fade-in');
+  }
 
   // Set up smooth page transitions
   setupPageTransitions();
 
   // Set up scroll behavior for top navigation
   setupScrollBehavior();
+
+  // Highlight the homepage section currently in view.
+  setupActiveNavigation();
 
   // Deform the background contours in response to scroll position and speed.
   setupScrollResponsiveContours();
@@ -30,29 +23,30 @@ document.addEventListener('DOMContentLoaded', function() {
 
 // Set up smooth page transitions
 function setupPageTransitions() {
-  // Get all navigation links
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
   const navLinks = document.querySelectorAll('.top-nav a');
 
-  // Add click event listener to each link
   navLinks.forEach(link => {
-    // Skip if it's the current page
     if (link.classList.contains('current-page')) {
       return;
     }
 
     link.addEventListener('click', function(e) {
-      // Only handle internal links
-      if (this.hostname === window.location.hostname) {
+      const destination = new URL(this.href, window.location.href);
+      const sameDocument = destination.pathname === window.location.pathname &&
+        destination.search === window.location.search;
+      const isHtmlPage = destination.pathname.endsWith('.html') || destination.pathname.endsWith('/');
+
+      if (destination.origin === window.location.origin && !sameDocument && isHtmlPage) {
         e.preventDefault();
         const targetHref = this.getAttribute('href');
 
-        // Start fade-out animation
         document.body.classList.add('fade-out');
 
-        // Navigate to the new page after animation completes
         setTimeout(() => {
           window.location.href = targetHref;
-        }, 300); // Match this with the CSS transition duration
+        }, 300);
       }
     });
   });
@@ -60,20 +54,20 @@ function setupPageTransitions() {
 
 // Function to toggle theme
 function toggleTheme() {
-  const body = document.body;
-  if (body.classList.contains('dark-mode')) {
-    body.classList.remove('dark-mode');
-    localStorage.setItem('theme', 'light');
-  } else {
-    body.classList.add('dark-mode');
-    localStorage.setItem('theme', 'dark');
+  const root = document.documentElement;
+  const nextTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  root.dataset.theme = nextTheme;
+  try {
+    localStorage.setItem('theme', nextTheme);
+  } catch (error) {
+    // The visual theme still changes when storage is unavailable.
   }
   updateThemeToggleState();
 }
 
 function updateThemeToggleState() {
   const toggle = document.querySelector('.theme-toggle');
-  const isDark = document.body.classList.contains('dark-mode');
+  const isDark = document.documentElement.dataset.theme === 'dark';
   const favicon = document.getElementById('site-favicon');
 
   if (toggle) {
@@ -87,23 +81,6 @@ function updateThemeToggleState() {
       : 'assets/flow-mark-light.svg';
   }
 }
-
-// Function to update the timestamp in the footnote with the last modified date
-document.addEventListener('DOMContentLoaded', function() {
-  const timestampElement = document.getElementById('last-updated');
-  if (timestampElement) {
-    // Use document.lastModified to get the last modified date of the current document
-    const lastModified = new Date(document.lastModified);
-    const options = {
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit'
-    };
-    timestampElement.textContent = lastModified.toLocaleDateString('en-US', options);
-  }
-});
 
 // Function to handle scroll behavior for top navigation
 function setupScrollBehavior() {
@@ -153,6 +130,57 @@ function setupScrollBehavior() {
       topControls.classList.add('visible');
     }
   });
+}
+
+// Keep homepage navigation highlights in sync with the visible section.
+function setupActiveNavigation() {
+  const homeLink = document.querySelector('.top-nav a[href="index.html"]');
+  const researchLink = document.querySelector('.top-nav a[href="#research"]');
+  const publicationsLink = document.querySelector('.top-nav a[href="#publications"]');
+  const researchSection = document.getElementById('research');
+  const publicationsSection = document.getElementById('publications');
+
+  if (!homeLink || !researchLink || !publicationsLink || !researchSection || !publicationsSection) {
+    return;
+  }
+
+  const localLinks = [homeLink, researchLink, publicationsLink];
+  let framePending = false;
+
+  function updateHighlight() {
+    framePending = false;
+    const readingPosition = window.scrollY + Math.min(180, window.innerHeight * 0.24);
+    let activeLink = homeLink;
+
+    if (readingPosition >= publicationsSection.offsetTop) {
+      activeLink = publicationsLink;
+    } else if (readingPosition >= researchSection.offsetTop) {
+      activeLink = researchLink;
+    }
+
+    localLinks.forEach(link => {
+      const isActive = link === activeLink;
+      link.classList.toggle('current-page', isActive);
+
+      if (isActive) {
+        link.setAttribute('aria-current', 'location');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
+  }
+
+  function requestHighlightUpdate() {
+    if (!framePending) {
+      framePending = true;
+      requestAnimationFrame(updateHighlight);
+    }
+  }
+
+  window.addEventListener('scroll', requestHighlightUpdate, { passive: true });
+  window.addEventListener('resize', requestHighlightUpdate);
+  window.addEventListener('hashchange', requestHighlightUpdate);
+  updateHighlight();
 }
 
 // Generate smooth contour paths whose shape responds to scroll velocity.
